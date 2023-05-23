@@ -76,4 +76,5 @@ I-Frame and P-Frame packets both make use of run length encoding to compress sub
 - Until target coefficient buffer is filled:
   - Read huffman-coded zero run length. This indicates number of zeroes to place into target buffer.
   - Read huffman-coded bit size. This indicates the bit size of the coefficient value which follows.
-  - Read signed coefficient given by previous number of bits & sign-extend to i16. Note that this is NOT huffman-coded.
+  - If coefficient bit length is >0:
+    - Read signed coefficient given by previous number of bits & sign-extend to i16, place into target buffer. Note that this is NOT huffman-coded.
