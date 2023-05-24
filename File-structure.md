@@ -1,3 +1,7 @@
+## Notes
+
+All values are encoded in little-endian order
+
 ## Header
 
 A PFV file starts with a header of the following format:
@@ -67,7 +71,17 @@ Contains a frame which is encoded as a delta since the previous frame. As with i
 
 ### Audio
 
-todo
+Audio packets are heavily based on the QOA audio format, except that data is little endian instead of big endian. Audio packets are decoded as follows:
+
+- Read u16 total number of samples per channel in audio packet.
+- Until total number of samples have been read:
+  - Read u16 number of samples per channel in frame
+  - Read u16 number of slices in frame
+  - For each channel:
+    - Read LMS state (i16 x 4 history, i16 x 4 weight)
+  - For each slice in frame:
+    - Read u64 slice
+    - Decode up to 20 samples from slice according to [QOA spec](https://phoboslab.org/log/2023/04/qoa-specification)
 
 ## Run-length Encoding
 
