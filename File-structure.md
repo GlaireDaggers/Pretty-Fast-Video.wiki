@@ -71,7 +71,7 @@ Contains a frame which is encoded as a delta since the previous frame. As with i
   - For each 16x16 macroblock in plane:
     - If corresponding block header indicates block has coefficients:
       - Read 256 run-length-encoded coefficients from bitstream
-    - Otherwise, you may either skip decoding DCT coefficients for this macroblock (simply copying from the previous frame), OR you may simply set all of the coefficients for each subblock to 0 (when decoded, this will result in a 16x16 block filled with the value 128, which when expanded in the -255..255 delta range will become a 0 delta)
+    - Otherwise, you may either skip decoding DCT coefficients for this macroblock (simply copying from the previous frame), OR you may simply set all of the coefficients for each subblock to 0 (when decoded, this will result in a 16x16 block filled with the value 128, which when expanded in the -255..255 delta range will become a 0 delta). The latter option may be useful in a GPU decoder to avoid branching per block, for instance.
 
 ### Audio
 
