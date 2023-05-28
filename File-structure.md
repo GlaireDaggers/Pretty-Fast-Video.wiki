@@ -52,8 +52,9 @@ Otherwise, the packet contains an encoded frame. Packet payload is a tightly pac
 
 - First, read 16 bytes from stream. Each 8 bits is a normalized probability for one of 16 tokens. A huffman tree is constructed from this table.
 - Read 3 bytes from stream. Each 8 bits is an index into the q-table array defined in the header. This indicates the q-table to use for decoding the Y, U, and V planes respectively.
-- Until coefficients for all three planes have been read (64 coefficients per 8x8 subblock, 4 subblocks per 16x16 macroblock):
-  - Read run-length encoded DCT coefficients from stream
+- For each plane (Y, U, and V):
+  - For each 16x16 macroblock in plane:
+    - Read 256 run-length-encoded coefficients from bit stream
 
 ### P-Frame
 
@@ -66,8 +67,10 @@ Contains a frame which is encoded as a delta since the previous frame. As with i
   - Read 1 bit indicating whether block has coefficients
   - If block has non-zero motion vectors:
     - Read pair of signed 7-bit values indicating X/Y pixel offset for this block
-- Until coefficients for all three planes have been read (64 coefficients per 8x8 subblock, 4 subblocks per 16x16 macroblock which had coefficients bit set in previous step):
-  - Read run-length encoded DCT coefficients from stream
+- For each plane (Y, U, and V):
+  - For each 16x16 macroblock in plane:
+    - If corresponding block header indicates block has coefficients:
+      - Read 256 run-length-encoded coefficients from bitstream
 
 ### Audio
 
