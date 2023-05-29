@@ -12,14 +12,16 @@ Note that all data is little-endian
 5. For each qtable as indicated by previous count:
    1. Read 64 uint16s from stream, forming the row-major components of this q-table
 
-Note: width and height indicate final un-padded size. However, internally each color plane will be padded to the nearest multiple of 16 on each axis. The exact formula used internally for this is:
+Note: width and height indicate final un-padded size of Y plane. However, internally each color plane will be padded to the nearest multiple of 16 on each axis.
+
+The exact formula used internally for this is:
 
 ```c
 pad_width = width + (16 - (width % 16)) % 16;
 pad_height = height + (16 - (height % 16)) % 16;
 ```
 
-And is applied to each plane independently.
+And is applied to each plane independently. Note that U/V planes will be padded from half the extents of the Y plane.
 
 ## Decoding packets
 
