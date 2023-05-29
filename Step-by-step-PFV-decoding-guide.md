@@ -21,7 +21,7 @@ pad_width = width + (16 - (width % 16)) % 16;
 pad_height = height + (16 - (height % 16)) % 16;
 ```
 
-And is applied to each plane independently. Note that U/V planes will be padded from half the extents of the Y plane.
+And is applied to each plane independently. Note that U/V planes will be padded from half the extents of the Y plane (4:2:0 subsampling)
 
 ## Decoding packets
 
