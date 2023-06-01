@@ -1,5 +1,5 @@
 The following document outlines the exact sequential set of steps necessary to decode a PFV video stream into YUV color planes.
-It has been written against the 2.0.0 version of the codec.
+It has been written against the 2.0.1 version of the codec.
 
 Note that all data is little-endian
 
@@ -56,9 +56,9 @@ Treat packet payload as tightly packed bitstream.
             1. Read [coefficient bit size] bits (*not* huffman-coded) from bitstream, and sign-extend to i16.
             2. Write coefficient to output block coefficients
       1. For each chunk of 64 coefficients (representing coefficients for each 8x8 subblock)
-         1. Decode into 8x8 DCT matrix by scanning zig-zag ordered coefficients, and then multiplying by corresponding value in q-table for this plane.
+         1. Decode into 8x8 DCT matrix by scanning zig-zag ordered coefficients, multiplying by corresponding value in q-table for this plane, and then converting to 24.8 fixed point.
          2. Perform inverse DCT on each column of the DCT matrix, and then on each row of result.
-         3. Add 128 to each element of result & clamp to uint8 to get final pixel values for this subblock.
+         3. Convert each element to integer, add 128 & clamp to uint8 to get final pixel values for this subblock.
 
 ## P-frames
 
@@ -87,7 +87,7 @@ Treat packet payload as a tightly packed bitstream.
                1. Read [coefficient bit size] bits (*not* huffman-coded) from bitstream, and sign-extend to i16.
                2. Write coefficient to output block coefficients
          2. For each chunk of 64 coefficients (representing coefficients for each 8x8 subblock)
-            1. Decode into 8x8 DCT matrix by scanning zig-zag ordered coefficients, and then multiplying by corresponding value in q-table for this plane.
+            1. Decode into 8x8 DCT matrix by scanning zig-zag ordered coefficients, multiplying by corresponding value in q-table for this plane, and then converting to 24.8 fixed point.
             2. Perform inverse DCT on each column of the DCT matrix, and then on each row of result.
-            3. Multiply by 2 to get per-pixel delta values for this subblock.
+            3. Multiply by 2 and then convert to integer to get per-pixel delta values for this subblock.
          3. Add delta values to macroblock copied from previous frame and clamp to uint8 to get final pixel values for this macroblock
