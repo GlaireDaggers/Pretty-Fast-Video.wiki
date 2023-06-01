@@ -6,7 +6,7 @@ Note that all data is little-endian
 ## Decoding headers
 
 1. Read 8-byte magic identifier from stream (should be ASCII encoded "PFVIDEO\0")
-2. Read uint32 version from stream (should be 200)
+2. Read uint32 version from stream (should be 201)
 3. Read uint16 width, height, & framerate from stream
 4. Read uint16 value indicating number of qtables in file.
 5. For each qtable as indicated by previous count:
