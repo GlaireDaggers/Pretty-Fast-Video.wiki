@@ -9,7 +9,7 @@ A PFV file starts with a header of the following format:
 ```
 struct {
     magic: [u8;8], // PFVIDEO\0
-    version: u32,   // 210
+    version: u32,   // 211
     width: u16,
     height: u16,
     framerate: u16,
